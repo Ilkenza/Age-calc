@@ -21,6 +21,11 @@
   box-sizing: border-box;
 }
 
+/* Ensure the [hidden] attribute always wins, even over display: grid/flex */
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
 }

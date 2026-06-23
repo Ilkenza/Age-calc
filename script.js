@@ -236,6 +236,11 @@ function resetResult() {
   yearsOut.textContent = '--';
   monthsOut.textContent = '--';
   daysOut.textContent = '--';
+  totalMonthsOut.textContent = '0';
+  totalWeeksOut.textContent = '0';
+  totalDaysOut.textContent = '0';
+  totalHoursOut.textContent = '0';
+  birthdayOut.textContent = '';
   statsBox.hidden = true;
   birthdayOut.hidden = true;
 }
