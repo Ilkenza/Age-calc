@@ -18,21 +18,9 @@ A small website that calculates **exactly how many years, months and days old yo
 - ✨ UX niceties — digit-only inputs, auto-advance between fields, backspace to previous field, count-up number animations, reset button
 - 🔒 Private — no server, no database, no tracking
 
-## Running it
+## Live
 
-No build step. Just open `index.html` in a browser.
-
-Optionally, a local server:
-
-```bash
-# Python
-python -m http.server 8000
-
-# or Node
-npx serve
-```
-
-Then open `http://localhost:8000`.
+Hosted on GitHub Pages. No build step — it's plain static HTML/CSS/JS.
 
 ## Structure
 
