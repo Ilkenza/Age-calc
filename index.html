@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Age Calculator — find out exactly how many years, months and days old you are. Fast, precise and free." />
+  <meta name="theme-color" content="#140b1e" />
+  <title>Age Calculator — How old am I?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="nav">
+    <a href="#" class="nav__logo">age<span>.calc</span></a>
+    <nav class="nav__links">
+      <a href="#calculator">Calculator</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#calculator" class="btn btn--ghost nav__cta">Try it</a>
+  </header>
+
+  <!-- Hero / Landing -->
+  <section class="hero">
+    <div class="hero__glow"></div>
+    <div class="hero__grid"></div>
+    <div class="hero__content">
+      <span class="hero__badge"><span class="dot"></span> 100% free · no sign-up · runs in your browser</span>
+      <h1 class="hero__title">How old are you,<br /><span class="accent">exactly?</span></h1>
+      <p class="hero__subtitle">
+        Enter your date of birth and find out in a second how many
+        <strong>years, months and days</strong> you've been alive — down to the day.
+      </p>
+      <div class="hero__actions">
+        <a href="#calculator" class="btn btn--primary">Calculate my age ↓</a>
+        <a href="#features" class="btn btn--ghost">See features</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section class="calc" id="calculator">
+    <div class="card">
+      <h2 class="card__title">Enter your date of birth</h2>
+      <p class="card__hint">Format: day · month · year</p>
+
+      <form class="form" id="ageForm" novalidate>
+        <div class="form__row">
+          <div class="field">
+            <label for="day">Day</label>
+            <input type="text" id="day" inputmode="numeric" placeholder="DD" maxlength="2" autocomplete="off" />
+            <small class="error" data-error-for="day"></small>
+          </div>
+          <div class="field">
+            <label for="month">Month</label>
+            <input type="text" id="month" inputmode="numeric" placeholder="MM" maxlength="2" autocomplete="off" />
+            <small class="error" data-error-for="month"></small>
+          </div>
+          <div class="field">
+            <label for="year">Year</label>
+            <input type="text" id="year" inputmode="numeric" placeholder="YYYY" maxlength="4" autocomplete="off" />
+            <small class="error" data-error-for="year"></small>
+          </div>
+        </div>
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary form__submit">Calculate age</button>
+          <button type="button" class="btn btn--ghost form__reset" id="resetBtn">Reset</button>
+        </div>
+      </form>
+
+      <!-- Result -->
+      <div class="result" id="result" aria-live="polite">
+        <div class="result__main">
+          <div class="result__item">
+            <span class="result__num" id="years">--</span>
+            <span class="result__label">years</span>
+          </div>
+          <span class="result__sep">·</span>
+          <div class="result__item">
+            <span class="result__num" id="months">--</span>
+            <span class="result__label">months</span>
+          </div>
+          <span class="result__sep">·</span>
+          <div class="result__item">
+            <span class="result__num" id="days">--</span>
+            <span class="result__label">days</span>
+          </div>
+        </div>
+
+        <!-- Secondary stats -->
+        <div class="stats" id="stats" hidden>
+          <div class="stat">
+            <span class="stat__num" id="totalMonths">0</span>
+            <span class="stat__label">months</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" id="totalWeeks">0</span>
+            <span class="stat__label">weeks</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" id="totalDays">0</span>
+            <span class="stat__label">days</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" id="totalHours">0</span>
+            <span class="stat__label">hours</span>
+          </div>
+        </div>
+
+        <!-- Next birthday -->
+        <p class="birthday" id="birthday" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <h2 class="section__title">Why use this calculator?</h2>
+    <div class="features__grid">
+      <article class="feature">
+        <div class="feature__icon">⚡</div>
+        <h3>Instant result</h3>
+        <p>Everything is calculated right in your browser — no waiting, no data sent anywhere.</p>
+      </article>
+      <article class="feature">
+        <div class="feature__icon">🎯</div>
+        <h3>Precise to the day</h3>
+        <p>Accounts for leap years and the different number of days in each month. No rounding.</p>
+      </article>
+      <article class="feature">
+        <div class="feature__icon">🛡️</div>
+        <h3>Smart validation</h3>
+        <p>Clearly warns you if the format is wrong, a field is empty, or the date doesn't exist.</p>
+      </article>
+      <article class="feature">
+        <div class="feature__icon">🎂</div>
+        <h3>Next birthday</h3>
+        <p>Tells you exactly how many days are left until your next birthday — and the weekday.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <h2 class="section__title">Frequently asked questions</h2>
+    <div class="faq__list">
+      <details class="faq__item">
+        <summary>How are the years, months and days calculated?</summary>
+        <p>Your date of birth is subtracted from today's date. If the current day is smaller than your birth day, days are "borrowed" from the previous month, and the same logic applies to months — exactly how you'd do it on paper.</p>
+      </details>
+      <details class="faq__item">
+        <summary>What if I enter an invalid date?</summary>
+        <p>The calculator checks whether a field is empty, whether the day is between 1 and 31, the month between 1 and 12, and whether the date actually exists (e.g. February 31st is rejected). Dates in the future are rejected too.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Is my data stored anywhere?</summary>
+        <p>No. Everything runs locally in your browser (JavaScript). No database, no server, no tracking cookies.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Made with ♥ as a mini project. © <span id="yearNow"></span> age.calc</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
